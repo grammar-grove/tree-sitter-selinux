@@ -81,16 +81,10 @@ module.exports = grammar({
         ";",
       ),
 
-    attribute_declaration: ($) =>
-      seq("attribute", field("attribute_id", $.identifier), ";"),
+    attribute_declaration: ($) => seq("attribute", field("attribute_id", $.identifier), ";"),
 
     expandattribute_declaration: ($) =>
-      seq(
-        "expandattribute",
-        field("attribute_id", $.attribute),
-        field("expand_value", $.boolean),
-        ";",
-      ),
+      seq("expandattribute", field("attribute_id", $.attribute), field("expand_value", $.boolean), ";"),
 
     typeattribute_declaration: ($) =>
       seq(
@@ -102,16 +96,9 @@ module.exports = grammar({
       ),
 
     typealias_declaration: ($) =>
-      seq(
-        "typealias",
-        field("type_id", $.identifier),
-        "alias",
-        field("alias_id", $.alias),
-        ";",
-      ),
+      seq("typealias", field("type_id", $.identifier), "alias", field("alias_id", $.alias), ";"),
 
-    permissive_declaration: ($) =>
-      seq("permissive", field("type_id", $.identifier), ";"),
+    permissive_declaration: ($) => seq("permissive", field("type_id", $.identifier), ";"),
 
     type_transition_declaration: ($) =>
       seq(
@@ -150,30 +137,16 @@ module.exports = grammar({
     /*
      * ...
      */
-    role_declaration: ($) =>
-      seq(
-        "role",
-        field("name", $.identifier),
-        "types",
-        field("type", $.identifier),
-        ";",
-      ),
+    role_declaration: ($) => seq("role", field("name", $.identifier), "types", field("type", $.identifier), ";"),
 
-    class: ($) =>
-      choice(
-        seq("{", repeat1(field("class", $.classes)), "}"),
-        field("class", $.classes),
-      ),
+    class: ($) => choice(seq("{", repeat1(field("class", $.classes)), "}"), field("class", $.classes)),
 
     type: ($) =>
       choice(
         seq(
           optional($.complement),
           "{",
-          seq(
-            field("type", $.identifier),
-            repeat1(seq(optional($.negative), field("type", $.identifier))),
-          ),
+          seq(field("type", $.identifier), repeat1(seq(optional($.negative), field("type", $.identifier)))),
           "}",
         ),
         seq(optional($.complement), field("type", $.identifier)),
@@ -181,27 +154,17 @@ module.exports = grammar({
 
     // TODO: Maybe simplify this since I have multiple identical definitions
     // (only difference is the name, which is not that relevant)
-    alias: ($) =>
-      choice(
-        seq("{", seq(repeat1(field("alias", $.identifier))), "}"),
-        field("alias", $.identifier),
-      ),
+    alias: ($) => choice(seq("{", seq(repeat1(field("alias", $.identifier))), "}"), field("alias", $.identifier)),
 
     attribute: ($) =>
-      choice(
-        seq("{", seq(repeat1(field("attribute", $.identifier))), "}"),
-        field("attribute", $.identifier),
-      ),
+      choice(seq("{", seq(repeat1(field("attribute", $.identifier))), "}"), field("attribute", $.identifier)),
 
     permission: ($) =>
       choice(
         seq(
           optional($.complement),
           "{",
-          seq(
-            field("perm_set", $.permissions),
-            repeat1(field("perm_set", $.permissions)),
-          ),
+          seq(field("perm_set", $.permissions), repeat1(field("perm_set", $.permissions))),
           "}",
         ),
         seq(optional($.complement), field("perm_set", $.permissions)),
@@ -219,27 +182,15 @@ module.exports = grammar({
         ";",
       ),
 
-    boolean_declaration: ($) =>
-      seq("bool", field("name", $.word), field("value", $.boolean), ";"),
+    boolean_declaration: ($) => seq("bool", field("name", $.word), field("value", $.boolean), ";"),
 
     argument: ($) =>
       choice(
-        seq(
-          "{",
-          seq(
-            field("arg", $.identifier),
-            repeat1(seq(optional($.negative), field("arg", $.identifier))),
-          ),
-          "}",
-        ),
+        seq("{", seq(field("arg", $.identifier), repeat1(seq(optional($.negative), field("arg", $.identifier)))), "}"),
         field("arg", $.identifier),
       ),
 
-    arguments: ($) =>
-      seq(
-        field("argument", $.argument),
-        repeat(seq(",", field("argument", $.argument))),
-      ),
+    arguments: ($) => seq(field("argument", $.argument), repeat(seq(",", field("argument", $.argument)))),
 
     macro_declaration: ($) =>
       seq(
@@ -250,26 +201,12 @@ module.exports = grammar({
         "'",
         ",",
         "`",
-        field(
-          "body",
-          choice(
-            $.type_declaration,
-            $.typeattribute_declaration,
-            $.rule_declaration,
-            $.macro_usage,
-          ),
-        ),
+        field("body", choice($.type_declaration, $.typeattribute_declaration, $.rule_declaration, $.macro_usage)),
         "'",
         ")",
       ),
 
-    macro_usage: ($) =>
-      seq(
-        field("name", $.word),
-        "(",
-        field("arguments", optional($.arguments)),
-        ")",
-      ),
+    macro_usage: ($) => seq(field("name", $.word), "(", field("arguments", optional($.arguments)), ")"),
 
     negative: ($) => "-",
     complement: ($) => "~",

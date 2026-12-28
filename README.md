@@ -1,51 +1,35 @@
-# Tree-sitter grammar for SELinux
+# tree-sitter-selinux
 
-**HEAVILY WIP!!!**
+[![CI](https://github.com/grammar-grove/tree-sitter-selinux/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-selinux/actions/workflows/ci.yml)
 
-## Set in Neovim for local development
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for SELinux, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-### Install
+## Origin
 
-Add the following content to the tree-sitter Neovim config:
+Forked from [mdmfernandes/tree-sitter-selinux](https://github.com/mdmfernandes/tree-sitter-selinux) and detached from its fork network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-```lua
-init = function()
-    -- Tree-sitter selinux parser
-    local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
-    parser_config.selinux = {
-        install_info = {
-            url = "~/src/tree-sitter-selinux",
-            files = { "src/parser.c" },
-            -- optional entries:
-            branch = "main",
-            generate_requires_npm = false,
-            requires_generate_from_grammar = false,
-        },
-    }
-end,
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-See [nvim-treesitter -> adding
-parsers](https://github.com/nvim-treesitter/nvim-treesitter?tab=readme-ov-file#adding-parsers) for details.
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-### Highlights
+## License
 
-The queries must be added to the nvim-treesitter runtime directory:
-
-```bash
-cd ~/.local/share/nvim/lazy/nvim-treesitter/queries
-ln -s ~/src/tree-sitter-selinux/queries ./selinux
-```
-
-### Text objects
-
-The queries must be added to the nvim-treesitter-textobjects runtime directory:
-
-```bash
-cd ~/.local/share/nvim/lazy/nvim-treesitter-textobjects/queries
-ln -s ~/src/tree-sitter-selinux/queries ./selinux
-```
-
-## References
-
-- [The SELinux Notebook](https://github.com/SELinuxProject/selinux-notebook)
+[MIT](LICENSE), with the upstream copyright retained.
